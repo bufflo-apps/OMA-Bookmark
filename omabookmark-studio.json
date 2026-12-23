@@ -1,0 +1,39 @@
+{
+ "apps": [
+  {
+   "alarm_seen_version": "",
+   "design": "",
+   "features": [
+    "Common progress status card with completion and error notices (2026-12-23 spec)"
+   ],
+   "github": "",
+   "id": "bufflobookmark",
+   "kind": "desktop",
+   "last_run_method": "",
+   "latest": "v10",
+   "links": [],
+   "memo": "Renamed BuffloBookmark -> OMA-Bookmark v10 2026-12-24; id kept as bufflobookmark for history continuity.",
+   "name": "OMA-Bookmark",
+   "site": "",
+   "versions": [
+    {
+     "version": "v10",
+     "date": "2026-12-24",
+     "note": "Renamed to OMA-Bookmark (OMA- distribution naming). No feature change.",
+     "blocked": false,
+     "status": "최신",
+     "memo": ""
+    },
+    {
+     "blocked": false,
+     "date": "2026-12-23",
+     "memo": "",
+     "note": "Common progress status: export/import file, profile scan/import, dedup, backup/restore and bulk delete now show a bottom-right status card (task, current item, bar, count; indeterminate when the total is not known yet) with completion and error notices. Design, menus, data file and settings unchanged.",
+     "status": "최신",
+     "version": "v9"
+    }
+   ],
+   "zip_prefix": "omabookmark"
+  }
+ ]
+}

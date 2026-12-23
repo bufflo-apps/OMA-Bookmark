@@ -1,0 +1,10 @@
+{
+  "name": "OMA-Bookmark",
+  "version": "0.9.0",
+  "platform": "linux",
+  "category": "Browser",
+  "icon": "src-tauri/icons/512x512.png",
+  "description_en": "Import bookmarks and history from browser profiles or HTML/JSON files, back up and restore, export to HTML/JSON by source, and clean duplicates (http/https, www and tracking parameters count as the same page). Double-click opens in your default browser.",
+  "description_ko": "브라우저 프로필이나 HTML/JSON 파일에서 북마크·방문기록을 가져오고, 백업/복원하고, 출처별로 HTML/JSON 내보내고, 중복을 정리합니다(http/https, www, 추적 파라미터가 달라도 같은 페이지). 더블클릭하면 기본 브라우저로 열립니다.",
+  "install": "./build-appimage.sh --install-deps --install"
+}

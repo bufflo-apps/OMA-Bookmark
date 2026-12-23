@@ -1,0 +1,166 @@
+<!doctype html><html lang="en" data-theme="caramel"><head><meta charset="utf-8"><title>OMA-Bookmark</title><link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("bufflobookmark-theme");if(["dark-green","navy","dark-gray","caramel","light-gray","slate"].includes(t))document.documentElement.dataset.theme=t;}catch(e){}</script></head>
+<body>
+<header class="menubar">
+<nav class="menus" aria-label="Menu">
+<span class="menu"><button class="menuBtn" id="menuFileBtn" aria-haspopup="true" aria-expanded="false">File</button><span class="menuDrop" id="menuFile" hidden>
+<button data-menu="add">➕ <span data-menu-label="add">Add bookmark</span></button>
+<button data-menu="profiles">🌐 <span data-menu-label="profiles">Import · From browser profiles</span></button>
+<button data-menu="import">📄 <span data-menu-label="import">Import · From file (HTML/JSON)</span></button>
+<button data-menu="exportHtml">📤 <span data-menu-label="exportHtml">Export · HTML file</span></button>
+<button data-menu="exportJson">📤 <span data-menu-label="exportJson">Export · JSON file</span></button>
+</span></span>
+<span class="menu"><button class="menuBtn" id="menuEditBtn" aria-haspopup="true" aria-expanded="false">Edit</button><span class="menuDrop" id="menuEdit" hidden>
+<button data-menu="deleteSelected">🗑️ <span data-menu-label="deleteSelected">Delete selected</span></button>
+<button data-menu="clearSelection">✖ <span data-menu-label="clearSelection">Clear selection</span></button>
+<button data-menu="dedup">🧹 <span data-menu-label="dedup">Clean duplicates</span></button>
+</span></span>
+<span class="menu"><button class="menuBtn" id="menuToolsBtn" aria-haspopup="true" aria-expanded="false">Tools</button><span class="menuDrop" id="menuTools" hidden>
+<button data-menu="backups">💾 <span data-menu-label="backups">Backup / restore</span></button>
+<button data-menu="dedup">🧹 <span data-menu-label="dedup">Clean duplicates</span></button>
+<button data-menu="sortRecent">🕘 <span data-menu-label="sortRecent">Sort: Recent</span></button>
+<button data-menu="sortTitle">🔤 <span data-menu-label="sortTitle">Sort: Title</span></button>
+<button data-menu="sortVisits">⭐ <span data-menu-label="sortVisits">Sort: Most visited</span></button>
+</span></span>
+<span class="menu"><button class="menuBtn" id="menuHelpBtn" aria-haspopup="true" aria-expanded="false">Help</button><span class="menuDrop" id="menuHelp" hidden>
+<button data-menu="usage">❓ <span data-menu-label="usage">How to use</span></button>
+<button data-menu="about">ℹ️ <span data-menu-label="about">About OMA-Bookmark</span></button>
+</span></span>
+</nav>
+<span class="toolbarSpacer"></span>
+<select id="lang"><option value="en">English</option><option value="ko">한국어</option></select>
+<label class="themePick" title="Theme">🎨 <select id="theme"><optgroup id="themeDark" label="Dark"><option value="dark-green">Dark Green</option><option value="navy">Navy</option><option value="dark-gray">Dark Gray</option></optgroup><optgroup id="themeCalm" label="Calm"><option value="caramel">Cafe Caramel</option><option value="light-gray">Light Gray</option><option value="slate">Slate Blue</option></optgroup></select></label></header>
+<div class="toolbar">
+<button id="addBtn" class="primary iconBtn" data-tip="Add bookmark" aria-label="Add bookmark"><span class="btnIcon">➕</span><span class="btnLabel" id="lblAdd">Add</span></button>
+<span class="btnGroup"><span class="groupLabel" id="grpImport">Import</span>
+<button id="profilesBtn" class="iconBtn" data-tip="Import · From browser profiles" aria-label="Import from browser profiles"><span class="btnIcon">🌐</span><span class="btnLabel" id="lblProfiles">Profiles</span></button>
+<button id="importBtn" class="iconBtn" data-tip="Import · From file (HTML/JSON)" aria-label="Import from file (HTML/JSON)"><span class="btnIcon">📄</span><span class="btnLabel" id="lblImportFile">File</span></button></span>
+<span class="btnGroup"><span class="groupLabel" id="grpExport">Export</span>
+<button id="exportHtmlBtn" class="iconBtn" data-tip="Export · HTML file" aria-label="Export HTML file"><span class="btnIcon">📤</span><span class="btnLabel">HTML</span><span class="btnBadge">HTML</span></button>
+<button id="exportJsonBtn" class="iconBtn" data-tip="Export · JSON file" aria-label="Export JSON file"><span class="btnIcon">📤</span><span class="btnLabel">JSON</span><span class="btnBadge">JSON</span></button></span>
+<button id="backupsBtn" class="iconBtn" data-tip="Backup / restore" aria-label="Backup / restore"><span class="btnIcon">💾</span><span class="btnLabel" id="lblBackups">Backup</span></button>
+<button id="dedupBtn" class="iconBtn" data-tip="Clean duplicates" aria-label="Clean duplicates"><span class="btnIcon">🧹</span><span class="btnLabel" id="lblDedup">Dedup</span></button>
+<input type="file" id="importFile" hidden>
+<span class="toolbarSpacer"></span>
+<label class="sortPick"><span id="lblSort">Sort</span>
+<select id="sort">
+  <option value="recent">Recent</option>
+  <option value="title">Title</option>
+  <option value="visits">Most visited</option>
+</select></label>
+</div>
+<div class="searchbar"><span class="searchIcon" aria-hidden="true">🔍</span><input id="search" placeholder="Search title, URL, folder, tag…"></div>
+<div id="layout">
+  <aside>
+    <div id="tabs">
+      <button id="tabBookmarks" class="tab active">Bookmarks</button>
+      <button id="tabHistory" class="tab">History</button>
+    </div>
+    <h3 id="hSources">Sources</h3><div id="sourceList"></div>
+    <h3 id="hFolders">Folders</h3><div id="folderList"></div>
+    <h3 id="hTags">Tags</h3><div id="tagList"></div>
+  </aside>
+  <main>
+    <div id="hint">💡 Double-click a bookmark or history item to open it in your default browser. (The Open button does the same.)</div>
+    <div id="bulk" hidden>
+      <span id="bulkCount"></span>
+      <button id="bulkDelete">Delete selected</button>
+      <button id="bulkClear">Clear selection</button>
+    </div>
+    <div id="list"></div>
+    <button id="moreBtn" hidden>Show more</button>
+  </main>
+</div>
+<div id="overlay" hidden>
+  <div id="dialog">
+    <h3 id="dlgTitle">Add bookmark</h3>
+    <label><span data-i18n="url">URL</span><input id="fUrl" placeholder="https://example.com"></label>
+    <label><span data-i18n="title">Title</span><input id="fTitle"></label>
+    <label><span data-i18n="folder">Folder</span><input id="fFolder" list="folderHints" placeholder="Dev > News …"><datalist id="folderHints"></datalist></label>
+    <label><span data-i18n="tags">Tags (comma separated)</span><input id="fTags" placeholder="rust, news"></label>
+    <label><span data-i18n="notes">Notes</span><input id="fNotes"></label>
+    <div id="dlgErr"></div>
+    <div class="dlgBtns"><button id="dlgCancel">Cancel</button><button id="dlgSave" class="primary">Save</button></div>
+  </div>
+</div>
+<div id="profilesOverlay" hidden>
+  <div id="profilesDialog" class="wideDialog">
+    <h3 id="profilesTitle">Import from browser profiles</h3>
+    <p id="profilesNote" class="note"></p>
+    <div id="profilesStatus"></div>
+    <div id="profilesList"></div>
+    <div class="dlgBtns">
+      <button id="profilesClose">Close</button>
+      <button id="profilesRescan">🔍 Find profiles again</button>
+      <button id="profilesSelectAll">Select all</button>
+      <button id="profilesSelectNone">Select none</button>
+      <button id="profilesImportAll">Import all profiles</button>
+      <button id="profilesImport" class="primary">Import selected profiles</button>
+    </div>
+  </div>
+</div>
+<div id="backupsOverlay" hidden>
+  <div id="backupsDialog" class="wideDialog">
+    <h3 id="backupsTitle">Backup / restore</h3>
+    <p id="backupsDir" class="note"></p>
+    <div class="row">
+      <label><span id="autoBackupLabel">Auto backup</span>
+        <select id="backupInterval">
+          <option value="off">Off</option>
+          <option value="hourly">Hourly</option>
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+        </select></label>
+      <button id="backupNowBtn" class="primary">💾 Back up now</button>
+      <button id="backupOpenFolderBtn">📁 Open backup folder</button>
+    </div>
+    <div id="backupsStatus"></div>
+    <div id="backupsList"></div>
+    <div class="dlgBtns"><button id="backupsClose">Close</button></div>
+  </div>
+</div>
+<div id="exportOverlay" hidden>
+  <div id="exportDialog" class="wideDialog">
+    <h3 id="exportTitle">Export to a file (HTML / JSON)</h3>
+    <p id="exportNote" class="note"></p>
+    <div class="row">
+      <label><span id="exportFormatLabel">Format</span>
+        <select id="exportFormat"><option value="html">HTML</option><option value="json">JSON</option></select></label>
+      <label class="checkLabel"><input type="checkbox" id="exportHistory" checked> <span id="exportHistoryLabel">Include history (JSON)</span></label>
+      <button id="exportAllSources">Select all</button>
+      <button id="exportNoSources">Select none</button>
+    </div>
+    <div id="exportSources"></div>
+    <label class="exportPathLabel"><span id="exportPathLabel">Export file path (empty = ~/Downloads)</span>
+      <input id="exportPath" placeholder="~/Downloads"></label>
+    <div id="exportStatus"></div>
+    <div class="dlgBtns">
+      <button id="exportClose">Close</button>
+      <button id="exportOpenFolderBtn" hidden>📁 Open exported folder</button>
+      <button id="exportRun" class="primary">Export selected sources</button>
+    </div>
+  </div>
+</div>
+<div id="importOverlay" hidden>
+  <div id="importDialog" class="wideDialog">
+    <h3 id="importTitle">Import from file (HTML / JSON)</h3>
+    <p id="importFileName" class="note"></p>
+    <label class="radioRow"><input type="radio" name="importMode" value="merge" checked>
+      <span><b id="importMergeLabel">Merge (recommended)</b><br><span id="importMergeNote" class="note">Add to your current bookmarks. Same URL + same source is updated, not duplicated.</span></span></label>
+    <label class="radioRow"><input type="radio" name="importMode" value="replace">
+      <span><b id="importReplaceLabel">Replace everything</b><br><span id="importReplaceNote" class="note">Delete current bookmarks/history first. A safety backup is made automatically.</span></span></label>
+    <div id="importStatus"></div>
+    <div class="dlgBtns"><button id="importClose">Close</button>
+    <button id="importRun" class="primary">Start import</button></div>
+  </div>
+</div>
+<div id="helpOverlay" hidden>
+  <div id="helpDialog" class="wideDialog">
+    <h3 id="helpTitle">How to use</h3>
+    <div id="helpBody" class="note"></div>
+    <div class="dlgBtns"><button id="helpClose">Close</button></div>
+  </div>
+</div>
+<footer><span id="status"></span><span class="ver">omabookmark-v10 · v0.10.0</span></footer>
+<script src="progress.js"></script>
+<script src="app.js"></script></body></html>
