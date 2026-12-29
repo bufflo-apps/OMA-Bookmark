@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "OMA-Bookmark Save",
+  "version": "0.12.0",
+  "description": "Save the current page to OMA-Bookmark on this computer.",
+  "permissions": ["activeTab", "downloads", "contextMenus"],
+  "host_permissions": ["http://127.0.0.1:18765/*"],
+  "action": { "default_popup": "popup.html", "default_title": "OMA-Bookmark에 저장" },
+  "background": { "service_worker": "background.js" },
+  "browser_specific_settings": { "gecko": { "id": "omabookmark-save@bufflo" } }
+}

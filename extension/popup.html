@@ -1,0 +1,15 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+body{font:13px system-ui,sans-serif;width:300px;margin:12px;background:#fffaf0;color:#43301f}
+input{width:100%;box-sizing:border-box;padding:7px;margin:3px 0 9px;border:1px solid #d8c3a5;border-radius:7px}
+button{width:100%;padding:9px;border:0;border-radius:8px;background:#b7793c;color:#fff;font-weight:700;cursor:pointer}
+#msg{margin-top:9px;min-height:18px;color:#7a5c3e;word-break:break-all}
+label{display:flex;gap:6px;align-items:center;margin-bottom:9px}label input{width:auto;margin:0}
+</style></head><body>
+<b>OMA-Bookmark에 저장</b>
+<input id="title" placeholder="제목">
+<input id="url" placeholder="URL">
+<input id="tags" placeholder="태그 (쉼표)">
+<label><input type="checkbox" id="later" checked> 읽기 목록(안 읽음)에 넣기</label>
+<button id="save">저장</button>
+<div id="msg">앱에서 ✦ 아카이브 패널의 확장 수신을 먼저 켜 주세요.</div>
+<script src="popup.js"></script></body></html>

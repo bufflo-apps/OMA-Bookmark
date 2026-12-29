@@ -1,0 +1,55 @@
+{
+ "apps": [
+  {
+   "alarm_seen_version": "",
+   "design": "",
+   "features": [
+    "Common progress status card with completion and error notices (2026-12-23 spec)"
+   ],
+   "github": "",
+   "id": "bufflobookmark",
+   "kind": "desktop",
+   "last_run_method": "",
+   "latest": "v12",
+   "links": [],
+   "memo": "Renamed BuffloBookmark -> OMA-Bookmark v10 2026-12-24; id kept as bufflobookmark for history continuity.",
+   "name": "OMA-Bookmark",
+   "site": "",
+   "versions": [
+    {
+     "version": "v12",
+     "date": "2026-12-28",
+     "note": "v12: page archive (body text saved locally) + full-text search, browser extension (localhost receiver, default off, file fallback), screenshot/og-image thumbnails, reading list read-state (unread/reading/read). v11 이하 빌드 금지.",
+     "blocked": false,
+     "status": "최신",
+     "memo": ""
+    },
+    {
+     "version": "v11",
+     "date": "2026-12-28",
+     "note": "v11: virtual scroll, favicon cache, search index, dead-link check, folder/bulk edit, smart folders, stats, CSV/Markdown export, CSP hardening. v10 이하 빌드 금지.",
+     "blocked": true,
+     "status": "사용금지",
+     "memo": ""
+    },
+    {
+     "version": "v10",
+     "date": "2026-12-24",
+     "note": "Renamed to OMA-Bookmark (OMA- distribution naming). No feature change.",
+     "blocked": true,
+     "status": "사용금지",
+     "memo": ""
+    },
+    {
+     "blocked": true,
+     "date": "2026-12-23",
+     "memo": "",
+     "note": "Common progress status: export/import file, profile scan/import, dedup, backup/restore and bulk delete now show a bottom-right status card (task, current item, bar, count; indeterminate when the total is not known yet) with completion and error notices. Design, menus, data file and settings unchanged.",
+     "status": "사용금지",
+     "version": "v9"
+    }
+   ],
+   "zip_prefix": "omabookmark"
+  }
+ ]
+}
